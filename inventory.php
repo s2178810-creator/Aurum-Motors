@@ -1,0 +1,26 @@
+<?php require_once __DIR__ . '/includes/site.php'; ?>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explore the curated Aurum Motors vehicle collection."><title>Inventory | Aurum Motors</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><header class="site-header"><a class="brand" href="index.php"><span class="brand-mark">A</span><span>AURUM<span class="brand-sub">MOTORS</span></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button><nav class="nav"><a href="index.php">Home</a><a class="active" href="inventory.php">Inventory</a><a href="about.php">Our Story</a><a href="contact.php">Contact</a></nav><a class="header-cta" href="contact.php">Book a viewing <span>↗</span></a></header>
+<main><section class="page-hero inventory-hero"><div class="container"><div class="eyebrow light"><span class="eyebrow-line"></span> THE AURUM COLLECTION</div><h1>Every car has a story.<br><em>Find yours.</em></h1><p>A handpicked selection for people who appreciate the details.</p></div></section>
+<section class="section container inventory-section"><div class="inventory-toolbar"><div><span class="eyebrow"><span class="eyebrow-line"></span> AVAILABLE NOW</span><p class="results-count"><strong id="result-count">6</strong> vehicles curated for you</p></div><div class="filter-controls"><label class="search-box"><span>⌕</span><input type="search" id="car-search" placeholder="Search make or model..." aria-label="Search cars"></label><select id="brand-filter" aria-label="Filter by brand"><option value="all">All marques</option><option value="porsche">Porsche</option><option value="bmw">BMW</option><option value="mercedes">Mercedes-Benz</option><option value="audi">Audi</option><option value="range rover">Range Rover</option><option value="ferrari">Ferrari</option></select></div></div>
+<div class="car-grid inventory-grid" id="inventory-grid">
+<?php
+$inventoryCars = [];
+try {
+  require_once __DIR__ . '/includes/db.php';
+  $stmt = $pdo->query("SELECT id, brand, model, year, price, mileage, fuel_type, transmission, image_url, badge FROM cars WHERE is_active = 1 ORDER BY is_featured DESC, created_at DESC");
+  $inventoryCars = $stmt->fetchAll();
+} catch (Throwable $e) { $inventoryCars = []; }
+foreach ($inventoryCars as $car):
+$brandKey = strtolower($car['brand']);
+$searchKey = strtolower($car['brand'].' '.$car['model']);
+?>
+<article class="car-card" data-brand="<?= htmlspecialchars($brandKey, ENT_QUOTES, 'UTF-8') ?>" data-search="<?= htmlspecialchars($searchKey, ENT_QUOTES, 'UTF-8') ?>">
+<a class="car-image-wrap" href="car.php?id=<?= (int)$car['id'] ?>"><img src="<?= htmlspecialchars($car['image_url'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($car['brand'].' '.$car['model'], ENT_QUOTES, 'UTF-8') ?>"><span class="car-tag"><?= htmlspecialchars($car['badge'] ?: 'AVAILABLE', ENT_QUOTES, 'UTF-8') ?></span><span class="image-arrow">↗</span></a>
+<div class="car-info"><div><p class="car-make"><?= htmlspecialchars(strtoupper($car['brand']), ENT_QUOTES, 'UTF-8') ?></p><h3><?= htmlspecialchars($car['model'], ENT_QUOTES, 'UTF-8') ?></h3></div><p class="car-price"><?= format_price($car['price']) ?></p></div>
+<div class="car-meta"><span><?= (int)$car['year'] ?></span><span>·</span><span><?= number_format((int)$car['mileage']) ?> mi</span><span>·</span><span><?= htmlspecialchars($car['transmission'], ENT_QUOTES, 'UTF-8') ?></span></div></article>
+<?php endforeach; ?>
+<div class="empty-state" id="empty-state" hidden><h3>No cars found.</h3><p>Try another make or search term.</p><button class="btn btn-dark" id="reset-filters">Reset filters</button></div></section>
+<section class="inventory-callout"><div class="container inventory-callout-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> LOOKING FOR SOMETHING ELSE?</div><h2>Your next car might<br>not be listed <em>yet.</em></h2></div><a class="btn btn-gold" href="contact.php">Request a vehicle <span>↗</span></a></div></section></main>
+<footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="index.php"><span class="brand-mark">A</span><span>AURUM<span class="brand-sub">MOTORS</span></span></a><p>Exceptional cars. Considered differently.</p><div class="footer-social"><a href="mailto:<?= htmlspecialchars(SITE_EMAIL, ENT_QUOTES, 'UTF-8') ?>">EMAIL ↗</a><a href="tel:<?= htmlspecialchars(SITE_PHONE_TEL, ENT_QUOTES, 'UTF-8') ?>">CALL ↗</a></div></div><div class="container footer-bottom"><span>© 2026 AURUM MOTORS. CONCEPT PROJECT.</span><div><a href="inventory.php">Inventory</a><a href="contact.php">Get in touch</a></div><span class="creator-credit">DESIGNED & DEVELOPED BY <strong>SAMAR ESSAM ABU EL-KHAIR</strong></span></div></footer><script src="script.js"></script></body></html>
