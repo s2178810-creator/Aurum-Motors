@@ -42,7 +42,7 @@ Luxury car showroom concept, built with HTML, CSS, vanilla JavaScript, PHP 8+, P
 - Replace `APP_SECRET` with a long random secret (reserved for future extensions).
 - Use HTTPS and configure secure cookies / PHP production error handling.
 - Remove `admin/create-admin.php` after initial admin creation.
-- The public contact details are configured in `includes/site.php` (email: samaressamelsayed@gmail.com, phone: +20 1200247293, location: Cairo, Egypt). Sample vehicle prices are fictional EGP portfolio values, not verified market prices. No social-media URLs or WhatsApp number were provided, so no fake social links are displayed. The contact form saves enquiries to MySQL/admin dashboard but does not send email automatically.
+- The public contact details are configured in `includes/site.php`. Set your own there before publishing. Sample vehicle prices are fictional EGP portfolio values, not verified market prices. The contact form saves enquiries to MySQL and the admin dashboard but does not send email automatically.
 - External Unsplash photos and Google Fonts need internet access.
 - This package is ready to run locally but has **not** been deployed to a public hosting account. Public deployment requires a PHP/MySQL host and its database credentials.
 
@@ -52,6 +52,6 @@ The latest portfolio version includes a cinematic loading curtain, scroll progre
 
 
 ## Signature edition credits and motion
-- Creator credit shown in the footer: **Designed & Developed by Samar Essam Abu El-Khair**.
+- Creator credit shown in the footer: **Designed & Developed by Samar Essam**.
 - Motion details include the animated loading curtain, scroll progress indicator, reveal-on-scroll sections, hero parallax, 3D vehicle-card tilt, hover light sweeps, ambient gold aura, and subtle magnetic CTA movement.
 - Motion effects respect the visitor’s reduced-motion accessibility preference.
